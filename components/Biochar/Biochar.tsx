@@ -318,7 +318,7 @@ export default function Biochar() {
                                 aria-hidden="true"
                             >
                                 <Image
-                                    src="/assets/what-we-do/Seedling%20in%20a%20Dynamic%20Soil%20Cross-Section.webp"
+                                    src="/assets/what-we-do/seedling-soil-cross-section.webp"
                                     alt=""
                                     fill
                                     sizes="(max-width: 1000px) 100vw, 45vw"

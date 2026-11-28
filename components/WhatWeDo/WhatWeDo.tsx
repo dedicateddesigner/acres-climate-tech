@@ -33,11 +33,11 @@ export default function WhatWeDo() {
 
                 <div className={styles.soilVisual} aria-hidden="true">
                     <Image
-                        src="/assets/what-we-do/Seedling%20in%20a%20Dynamic%20Soil%20Cross-section.webp"
+                        src="/assets/what-we-do/seedling-soil-cross-section.webp"
                         alt=""
                         width={2172}
                         height={724}
-                        priority
+                        preload
                         sizes="100vw"
                     />
                 </div>

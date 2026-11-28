@@ -61,10 +61,10 @@ export default function ProjectsPage() {
 
                         <div className={styles.soilArtwork}>
                             <Image
-                                src="/assets/what-we-do/Seedling%20in%20a%20Dynamic%20Soil%20Cross-Section.webp"
+                                src="/assets/what-we-do/seedling-soil-cross-section.webp"
                                 alt="Seedling growing through layered soil and geological material"
                                 fill
-                                priority
+                                preload
                                 sizes="100vw"
                             />
                         </div>
