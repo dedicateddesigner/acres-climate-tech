@@ -1,9 +1,6 @@
 
 import styles from "./Background.module.scss";
 
-const asset = (name: string) =>
-  `/assets/background/${encodeURIComponent(name)}`;
-
 export default function Background() {
   return (
     <section
@@ -15,15 +12,15 @@ export default function Background() {
         <picture>
           <source
             media="(min-width: 1440px)"
-            srcSet={asset("Climate Problem-1440p.webp")}
+            srcSet="/assets/background/climate-problem-1440p.webp"
           />
           <source
             media="(min-width: 1024px)"
-            srcSet={asset("Climate Problem-1024p.webp")}
+            srcSet="/assets/background/climate-problem-1024p.webp"
           />
           <img
             className={styles.artwork}
-            src={asset("Climate Problem-768p.webp")}
+            src="/assets/background/climate-problem-768p.webp"
             alt=""
             width={1040}
             height={941}
