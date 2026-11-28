@@ -4,8 +4,9 @@
     position: relative;
     overflow: clip;
     padding-block: clamp(5rem, 9vw, 9rem);
-    background: var(--color-brand-carbon-black);
-    color: var(--color-brand-fossil-light);
+    width: 100%;
+    background: #eceee7;
+    color: var(--color-brand-carbon-black);
 }
 
 .container {
@@ -19,6 +20,13 @@
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
+
+}
+
+.eyebrowWithIcon {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
 }
 
 .intro {
@@ -36,7 +44,7 @@
     letter-spacing: -0.065em;
 
     span {
-        color: #a9a28f;
+        color: #76553d;
     }
 }
 
@@ -47,7 +55,7 @@
 
     p {
         margin: 0;
-        color: rgba(244, 245, 240, 0.68);
+        color: rgba(21, 23, 20, 0.72);
         font-size: clamp(0.95rem, 1.1vw, 1.0625rem);
         line-height: 1.8;
     }
@@ -64,79 +72,169 @@
     justify-content: space-between;
     gap: 1rem;
     padding-bottom: 1rem;
-    border-bottom: 1px solid rgba(244, 245, 240, 0.22);
-    color: rgba(244, 245, 240, 0.5);
+    border-bottom: 1px solid rgba(21, 23, 20, 0.22);
+    color: rgba(21, 23, 20, 0.58);
     font-size: 0.625rem;
     letter-spacing: 0.13em;
 }
 
 .sceneVisual {
-    position: relative;
-    min-height: clamp(380px, 42vw, 650px);
     overflow: hidden;
-    background:
-        radial-gradient(ellipse at 50% 65%,
-            rgba(118, 85, 61, 0.3),
-            transparent 65%);
+    padding: 0;
+    background: transparent;
 }
 
-.rockVisual {
-    position: absolute;
-    z-index: 2;
-    inset: 5% 12% 8%;
-    will-change: transform;
-
-    img {
-        object-fit: contain;
-    }
+.animatedScene {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1000 / 650;
+    overflow: hidden;
+    isolation: isolate;
+    background: #eceee7;
 }
 
-.particleLayer {
+.sceneLayer {
     position: absolute;
+    pointer-events: none;
+}
+
+.gridOverlay {
+    z-index: 0;
+    inset: 32% 27% 32% 15%;
+    opacity: 0.68;
+    background-image: linear-gradient(rgba(74, 142, 155, 0.27) 1px, transparent 1px), linear-gradient(90deg, rgba(74, 142, 155, 0.27) 1px, transparent 1px);
+    background-size: 18px 18px;
+}
+
+.yellowMarks {
     z-index: 1;
-    inset: 8%;
-    pointer-events: none;
-    will-change: transform;
+    top: 27%;
+    left: 15%;
+    display: flex;
+    gap: 0.35rem;
+    width: 20%;
+    height: 2.5%;
+    transform: skewX(-18deg);
 
-    &::before,
-    &::after {
-        position: absolute;
-        inset: 0;
-        content: "";
-        background-image: radial-gradient(circle,
-                rgba(196, 185, 157, 0.7) 1px,
-                transparent 2px);
-        background-size: 36px 36px;
-        mask-image: radial-gradient(ellipse, black 0%, transparent 68%);
-    }
-
-    &::after {
-        transform: translate(20px, 25px) scale(0.75);
-        opacity: 0.4;
+    i {
+        flex: 1;
+        background: rgba(211, 164, 34, 0.86);
     }
 }
 
-.soilVisual {
-    position: absolute;
-    z-index: 3;
-    inset: 35% -5% -5%;
-    opacity: 0;
-    pointer-events: none;
-    will-change: transform, opacity;
+.layerImage {
+    display: block;
+    object-fit: contain;
+}
 
-    img {
-        object-fit: contain;
+.layerField {
+    z-index: 2;
+    top: 30%;
+    left: 3%;
+    width: 94%;
+    height: 67%;
+}
+
+.layerOcean {
+    z-index: 3;
+    top: 68%;
+    left: 48%;
+    width: 52%;
+    height: 28%;
+}
+
+.layerRocks {
+    z-index: 5;
+    top: 20%;
+    left: 28%;
+    width: 23%;
+    height: 19%;
+}
+
+.layerArrows {
+    z-index: 6;
+    top: 7%;
+    left: 49%;
+    width: 22%;
+    height: 40%;
+}
+
+.weatheringWaves {
+    z-index: 4;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+
+    path {
+        fill: none;
+        stroke: #286a8b;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        opacity: 0.8;
+        stroke-dasharray: 440;
+        stroke-dashoffset: 0;
     }
+}
+
+.sceneLabels {
+    position: absolute;
+    z-index: 7;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sceneLabel {
+    position: absolute;
+    max-width: 20%;
+    color: #292820;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(0.55rem, 1.05vw, 0.9rem);
+    font-weight: 600;
+    line-height: 1.15;
+    text-shadow: 0 1px rgba(236, 238, 231, 0.65);
+
+    span {
+        white-space: nowrap;
+    }
+}
+
+.labelAtmosphere {
+    top: 9%;
+    left: 65%;
+}
+
+.labelMinerals {
+    top: 19%;
+    left: 33%;
+}
+
+.labelWeathering {
+    top: 37%;
+    right: 5%;
+    max-width: 18%;
+}
+
+.labelBicarbonate {
+    top: 68%;
+    right: 4%;
+    max-width: 18%;
+}
+
+.labelOcean {
+    right: 13%;
+    bottom: 9%;
+    max-width: 17%;
 }
 
 .sceneCaption {
-    position: absolute;
-    z-index: 4;
-    right: 1rem;
-    bottom: 1rem;
-    color: rgba(244, 245, 240, 0.55);
+    margin: 0.75rem 0 0;
+    color: rgba(21, 23, 20, 0.62);
     font-size: 0.625rem;
     letter-spacing: 0.12em;
+    text-align: right;
 }
 
 /* Process */
@@ -144,7 +242,7 @@
 .process {
     margin-top: clamp(5rem, 9vw, 9rem);
     padding-top: 2rem;
-    border-top: 1px solid rgba(244, 245, 240, 0.22);
+    border-top: 1px solid rgba(21, 23, 20, 0.22);
 }
 
 .processHeading {
@@ -166,7 +264,7 @@
 .processLead {
     max-width: 32ch;
     margin: 0 0 0.4rem;
-    color: rgba(244, 245, 240, 0.58);
+    color: rgba(21, 23, 20, 0.68);
     line-height: 1.7;
 }
 
@@ -174,7 +272,7 @@
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     margin-top: 3.5rem;
-    border-top: 1px solid rgba(244, 245, 240, 0.22);
+    border-top: 1px solid rgba(21, 23, 20, 0.22);
 }
 
 .step {
@@ -185,13 +283,11 @@
 
 .step+.step {
     padding-left: 1.25rem;
-    border-left: 1px solid rgba(244, 245, 240, 0.22);
+    border-left: 1px solid rgba(21, 23, 20, 0.22);
 }
 
-.stepNumber {
-    color: #a9a28f;
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
+.stepIcon {
+    color: #76553d;
 }
 
 .stepBody {
@@ -204,7 +300,7 @@
 
     p {
         margin: 0.75rem 0 0;
-        color: rgba(244, 245, 240, 0.58);
+        color: rgba(21, 23, 20, 0.68);
         font-size: 0.85rem;
         line-height: 1.7;
     }
@@ -226,7 +322,7 @@
     gap: clamp(2rem, 6vw, 6rem);
     margin-top: clamp(5rem, 9vw, 9rem);
     padding-top: 2rem;
-    border-top: 1px solid rgba(244, 245, 240, 0.22);
+    border-top: 1px solid rgba(21, 23, 20, 0.22);
 }
 
 .outcomeLabel {
@@ -250,14 +346,14 @@
         letter-spacing: -0.05em;
 
         span {
-            color: #a9a28f;
+            color: #76553d;
         }
     }
 
     p {
         max-width: 58ch;
         margin: 2rem 0 0;
-        color: rgba(244, 245, 240, 0.65);
+        color: rgba(21, 23, 20, 0.7);
         font-size: 0.95rem;
         line-height: 1.8;
     }
@@ -281,9 +377,6 @@
         padding-left: 0;
     }
 
-    .soilVisual {
-        opacity: 1;
-    }
 }
 
 @media (max-width: 700px) {
@@ -309,15 +402,43 @@
     }
 
     .sceneVisual {
-        min-height: 320px;
+        padding: 0;
     }
 
-    .rockVisual {
-        inset: 5% 0 10%;
+    .gridOverlay {
+        background-size: 12px 12px;
     }
 
-    .soilVisual {
-        inset: 45% -10% 0;
+    .sceneLabel {
+        max-width: 25%;
+        font-size: clamp(0.42rem, 2.1vw, 0.68rem);
+    }
+
+    .labelWeathering,
+    .labelBicarbonate {
+        max-width: 21%;
+    }
+
+    .labelAtmosphere {
+        top: 7%;
+        left: 65%;
+    }
+
+    .labelWeathering {
+        top: 39%;
+        right: 2%;
+    }
+
+    .labelBicarbonate {
+        top: 68%;
+        right: 2%;
+    }
+
+    .layerOcean {
+        top: 70%;
+        left: 47%;
+        width: 56%;
+        height: 27%;
     }
 
     .process {
@@ -337,16 +458,20 @@
     .step,
     .step+.step {
         display: grid;
-        grid-template-columns: 2rem minmax(0, 1fr);
+        grid-template-columns: 1.5rem minmax(0, 1fr);
         gap: 1rem;
         padding: 1.25rem 0;
         border-left: 0;
-        border-bottom: 1px solid rgba(244, 245, 240, 0.2);
+        border-bottom: 1px solid rgba(21, 23, 20, 0.2);
     }
 
     .stepBody h4 {
         margin-top: 0;
         font-size: 1.25rem;
+    }
+
+    .stepIcon {
+        margin-top: 0.1rem;
     }
 
     .stepConnector {
@@ -361,14 +486,5 @@
 
     .outcomeContent p {
         margin-top: 1.25rem;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .rockVisual,
-    .particleLayer,
-    .soilVisual {
-        will-change: auto;
     }
 }

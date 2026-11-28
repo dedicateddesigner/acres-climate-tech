@@ -28,6 +28,12 @@
     text-transform: uppercase;
 }
 
+.eyebrowWithIcon {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
 .title {
     max-width: 9ch;
     margin: 1.5rem 0 0;
@@ -84,12 +90,10 @@
 }
 
 .processStep {
-    .stepIndex {
+.stepIcon {
         display: block;
         margin-bottom: 2.5rem;
         color: var(--color-brand-soil-brown);
-        font-size: 0.75rem;
-        letter-spacing: 0.1em;
     }
 
     h3 {
@@ -102,6 +106,140 @@
     p {
         max-width: 28ch;
         margin: 0.8rem 0 0;
+        color: var(--color-brand-basalt-grey);
+        font-size: 0.9rem;
+        line-height: 1.65;
+    }
+}
+
+.pyrolysisFeature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    margin: 1rem 0 0;
+    padding: 0;
+    background: transparent;
+}
+
+.pyrolysisImage {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    isolation: isolate;
+    // background: #eceee7;
+}
+
+.pyrolysisGrid {
+    position: absolute;
+    pointer-events: none;
+}
+
+.pyrolysisGridUpper {
+    z-index: 1;
+    top: 34%;
+    left: 8%;
+    width: 82%;
+    height: 29%;
+    opacity: 0.7;
+    background-image: linear-gradient(rgba(80, 143, 159, 0.42) 1px, transparent 1px), linear-gradient(90deg, rgba(80, 143, 159, 0.42) 1px, transparent 1px);
+    background-size: 16px 16px;
+}
+
+.pyrolysisGridLower {
+    z-index: 4;
+    right: 5%;
+    bottom: 25%;
+    width: 17%;
+    height: 16%;
+    opacity: 0.86;
+    background-image: linear-gradient(rgba(202, 156, 37, 0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(202, 156, 37, 0.8) 1px, transparent 1px);
+    background-size: 10px 10px;
+}
+
+.pyrolysisMarks {
+    position: absolute;
+    z-index: 2;
+    top: 27%;
+    left: 8%;
+    display: flex;
+    gap: 0.35rem;
+    width: 46%;
+    height: 2.6%;
+    transform: skewX(-18deg);
+    pointer-events: none;
+
+    i {
+        flex: 1;
+        background: #d3a42c;
+    }
+}
+
+.pyrolysisLayer {
+    position: absolute;
+    display: block;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.pyrolysisMachine {
+    z-index: 3;
+    top: 30%;
+    left: 1%;
+    width: 98%;
+    height: 55%;
+}
+
+.pyrolysisArrows {
+    z-index: 5;
+    top: 5%;
+    left: 53%;
+    width: 41%;
+    height: 47%;
+}
+
+.biocharDust {
+    position: absolute;
+    z-index: 2;
+    bottom: 23%;
+    left: 44%;
+    width: 45%;
+    height: 7%;
+    overflow: hidden;
+    pointer-events: none;
+    transform: rotate(-1deg);
+    mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+
+    &::before,
+    &::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+        background-image: radial-gradient(circle, rgba(55, 111, 139, 0.86) 1px, transparent 1.8px);
+        background-size: 11px 8px;
+        mask-image: radial-gradient(ellipse, black 10%, transparent 72%);
+    }
+
+    &::after {
+        transform: translate(8px, 3px) scale(0.78);
+        opacity: 0.6;
+    }
+}
+
+.pyrolysisCaption {
+    h3 {
+        max-width: 16ch;
+        margin: 0.9rem 0 0;
+        font-size: clamp(1.5rem, 2.7vw, 2.5rem);
+        font-weight: 500;
+        line-height: 1.08;
+        letter-spacing: -0.04em;
+    }
+
+    p {
+        max-width: 38ch;
+        margin: 0.9rem 0 0;
         color: var(--color-brand-basalt-grey);
         font-size: 0.9rem;
         line-height: 1.65;
@@ -158,10 +296,8 @@
     padding-block: 1.5rem;
     border-top: 1px solid rgba(119, 122, 114, 0.35);
 
-    >span {
-        color: var(--color-brand-living-green);
-        font-size: 0.75rem;
-        letter-spacing: 0.08em;
+.storyIcon {
+    color: var(--color-brand-living-green);
     }
 
     h4 {
@@ -348,7 +484,7 @@
         grid-template-columns: 2rem minmax(0, 1fr);
         column-gap: 1rem;
 
-        .stepIndex {
+        .stepIcon {
             grid-row: span 2;
             margin-bottom: 0;
         }
@@ -364,6 +500,16 @@
 
     .processArrow {
         display: none;
+    }
+
+    .pyrolysisFeature {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin-top: 0;
+    }
+
+    .pyrolysisGridUpper {
+        background-size: 12px 12px;
     }
 
     .experience {

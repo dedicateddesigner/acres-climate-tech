@@ -1,6 +1,7 @@
 .section {
+    width: 100%;
     padding-block: clamp(5rem, 9vw, 9rem);
-    background: var(--color-brand-fossil-light);
+    background: #eceee7;
     color: var(--color-brand-carbon-black);
 }
 
@@ -72,19 +73,132 @@
     text-decoration: none;
 }
 
+.featureMeta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0;
+    padding: 0 0 0.9rem;
+    border-bottom: 1px solid rgba(21, 23, 20, 0.22);
+    color: rgba(21, 23, 20, 0.62);
+    font-size: 0.625rem;
+    letter-spacing: 0.13em;
+}
+
 .image {
     position: relative;
-    min-height: 420px;
-    background: #20271f;
+    min-height: 0;
+    overflow: hidden;
+    background: #e9e3d5;
+}
 
-    img {
-        object-fit: contain;
-        transition: transform 600ms ease;
+.illustrationScene {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    isolation: isolate;
+    background: #e9dfcc;
+}
+
+.sceneGrid {
+    position: absolute;
+    background-size: 18px 18px;
+    pointer-events: none;
+}
+
+.gridUpper {
+    z-index: 1;
+    top: 31%;
+    left: 25%;
+    width: 57%;
+    height: 35%;
+    opacity: 0.72;
+    background-image: linear-gradient(rgba(93, 125, 111, 0.45) 1px, transparent 1px), linear-gradient(90deg, rgba(93, 125, 111, 0.45) 1px, transparent 1px);
+}
+
+.gridLower {
+    z-index: 6;
+    bottom: 3%;
+    left: 8%;
+    width: 25%;
+    height: 21%;
+    opacity: 0.8;
+    background-image: linear-gradient(rgba(202, 156, 37, 0.76) 1px, transparent 1px), linear-gradient(90deg, rgba(202, 156, 37, 0.76) 1px, transparent 1px);
+}
+
+.yellowMarks {
+    position: absolute;
+    z-index: 2;
+    top: 27%;
+    left: 19%;
+    display: flex;
+    gap: 0.4rem;
+    width: 30%;
+    height: 3.5%;
+    transform: skewX(-18deg);
+    pointer-events: none;
+
+    i {
+        flex: 1;
+        background: #d4a52d;
     }
 }
 
-.feature:hover .image img {
-    transform: scale(1.04);
+.artLayer {
+    position: absolute;
+    display: block;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.birds {
+    z-index: 3;
+    top: 8%;
+    left: 30%;
+    width: 42%;
+    height: 15%;
+}
+
+.tree {
+    z-index: 3;
+    top: 29%;
+    left: 11%;
+    width: 24%;
+    height: 40%;
+}
+
+.sunflowers {
+    z-index: 4;
+    top: 31%;
+    right: 9%;
+    width: 25%;
+    height: 42%;
+}
+
+.cropRows {
+    z-index: 3;
+    top: 44%;
+    left: 6%;
+    width: 89%;
+    height: 42%;
+}
+
+.soil {
+    z-index: 5;
+    top: 65%;
+    left: 4%;
+    width: 92%;
+    height: 33%;
+}
+
+.tractor {
+    z-index: 7;
+    top: 40%;
+    left: 33%;
+    width: 43%;
+    height: 30%;
 }
 
 .featureContent {
@@ -102,6 +216,7 @@
     display: flex;
     align-items: flex-end;
     gap: 1rem;
+    margin-top: auto;
 
     h3 {
         max-width: 14ch;
@@ -133,6 +248,12 @@
     font-size: 0.75rem;
 }
 
+.feature:focus-visible,
+.link:focus-visible {
+    outline: 2px solid var(--color-brand-living-green);
+    outline-offset: 5px;
+}
+
 @media (max-width: 900px) {
     .header {
         grid-template-columns: 1fr 0.8fr;
@@ -140,10 +261,7 @@
 
     .feature {
         grid-template-columns: 1fr;
-    }
-
-    .image {
-        min-height: 380px;
+        min-height: 0;
     }
 
     .featureContent {
@@ -165,8 +283,12 @@
         font-size: clamp(2.8rem, 12vw, 4rem);
     }
 
-    .image {
-        min-height: 280px;
+    .sceneGrid {
+        background-size: 12px 12px;
+    }
+
+    .featureMeta {
+        font-size: 0.55rem;
     }
 
     .featureContent {
@@ -180,7 +302,4 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .image img {
-        transition: none;
-    }
 }

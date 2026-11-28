@@ -1,6 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import {
+    Flame,
+    Layers,
+    LockKeyhole,
+    Sprout,
+    Wheat,
+} from "lucide-react";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,6 +16,7 @@ import styles from "./Biochar.module.scss";
 export default function Biochar() {
     const sectionRef = useRef<HTMLElement>(null);
     const visualRef = useRef<HTMLDivElement>(null);
+    const pyrolysisSceneRef = useRef<HTMLDivElement>(null);
     const biocharRef = useRef<HTMLDivElement>(null);
     const soilRef = useRef<HTMLDivElement>(null);
     const particlesRef = useRef<HTMLDivElement>(null);
@@ -21,8 +29,9 @@ export default function Biochar() {
         const biochar = biocharRef.current;
         const soil = soilRef.current;
         const particles = particlesRef.current;
+        const pyrolysisScene = pyrolysisSceneRef.current;
 
-        if (!section || !visual || !biochar || !soil || !particles) return;
+        if (!section || !visual || !biochar || !soil || !particles || !pyrolysisScene) return;
 
         const mm = gsap.matchMedia();
 
@@ -91,6 +100,21 @@ export default function Biochar() {
             return () => ctx.revert();
         });
 
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+            gsap.utils.toArray<HTMLElement>("[data-pyrolysis-depth]", pyrolysisScene).forEach((layer) => {
+                gsap.to(layer, {
+                    yPercent: Number(layer.dataset.pyrolysisDepth),
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: pyrolysisScene,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: 1.1,
+                    },
+                });
+            });
+        });
+
         return () => mm.revert();
     }, []);
 
@@ -105,7 +129,10 @@ export default function Biochar() {
                 {/* Introduction */}
                 <div className={styles.intro}>
                     <div className={styles.introHeading}>
-                        <p className={styles.eyebrow}>01 / CARBON REMOVAL PATHWAY</p>
+                        <p className={`${styles.eyebrow} ${styles.eyebrowWithIcon}`}>
+                            <Wheat size={16} strokeWidth={1.6} aria-hidden="true" />
+                            <span>CARBON REMOVAL PATHWAY</span>
+                        </p>
 
                         <h2 id="biochar-title" className={styles.title}>
                             What is <span>Biochar?</span>
@@ -139,7 +166,7 @@ export default function Biochar() {
 
                     <div className={styles.processFlow}>
                         <article className={styles.processStep}>
-                            <span className={styles.stepIndex}>01</span>
+                            <Wheat className={styles.stepIcon} size={22} strokeWidth={1.5} aria-hidden="true" />
                             <h3>Biomass</h3>
                             <p>
                                 Organic matter, including crop residue and agricultural waste.
@@ -151,7 +178,7 @@ export default function Biochar() {
                         </div>
 
                         <article className={styles.processStep}>
-                            <span className={styles.stepIndex}>02</span>
+                            <Flame className={styles.stepIcon} size={22} strokeWidth={1.5} aria-hidden="true" />
                             <h3>Pyrolysis</h3>
                             <p>
                                 Heating organic matter in a low-oxygen environment.
@@ -163,13 +190,49 @@ export default function Biochar() {
                         </div>
 
                         <article className={styles.processStep}>
-                            <span className={styles.stepIndex}>03</span>
+                            <Layers className={styles.stepIcon} size={22} strokeWidth={1.5} aria-hidden="true" />
                             <h3>Biochar</h3>
                             <p>
                                 A stable, carbon-rich material ready for soil application.
                             </p>
                         </article>
                     </div>
+
+                    <figure className={styles.pyrolysisFeature}>
+                        <div className={styles.pyrolysisImage} ref={pyrolysisSceneRef} role="img" aria-label="A pyrolysis reactor converts biomass into biochar, with gases rising from the process and biochar collecting below.">
+                            <div className={`${styles.pyrolysisGrid} ${styles.pyrolysisGridUpper}`} data-pyrolysis-depth="-1" aria-hidden="true" />
+                            <div className={`${styles.pyrolysisGrid} ${styles.pyrolysisGridLower}`} data-pyrolysis-depth="3" aria-hidden="true" />
+                            <div className={styles.pyrolysisMarks} aria-hidden="true"><i /><i /><i /><i /><i /></div>
+                            <div className={styles.biocharDust} data-pyrolysis-depth="5" aria-hidden="true" />
+                            <Image
+                                className={`${styles.pyrolysisLayer} ${styles.pyrolysisMachine}`}
+                                src="/assets/biochar-layers/reactor.webp"
+                                alt=""
+                                width={1600}
+                                height={533}
+                                data-pyrolysis-depth="-3"
+                                sizes="(max-width: 700px) 100vw, 50vw"
+                                preload
+                            />
+                            <Image
+                                className={`${styles.pyrolysisLayer} ${styles.pyrolysisArrows}`}
+                                src="/assets/biochar-layers/gas-arrows.webp"
+                                alt=""
+                                width={1100}
+                                height={367}
+                                data-pyrolysis-depth="-6"
+                                sizes="(max-width: 700px) 55vw, 30vw"
+                            />
+                        </div>
+                        <figcaption className={styles.pyrolysisCaption}>
+                            <span className={styles.eyebrow}>THE PYROLYSIS STAGE</span>
+                            <h3>Heat transforms biomass into stable carbon.</h3>
+                            <p>
+                                In a low-oxygen environment, heating organic matter produces
+                                carbon-rich biochar for soil application.
+                            </p>
+                        </figcaption>
+                    </figure>
                 </div>
 
                 {/* Parallax material experience */}
@@ -195,7 +258,7 @@ export default function Biochar() {
 
                         <div className={styles.storySteps}>
                             <article className={styles.storyStep}>
-                                <span>01</span>
+                                <Layers className={styles.storyIcon} size={20} strokeWidth={1.5} aria-hidden="true" />
                                 <div>
                                     <h4>Stable carbon</h4>
                                     <p>
@@ -206,7 +269,7 @@ export default function Biochar() {
                             </article>
 
                             <article className={styles.storyStep}>
-                                <span>02</span>
+                                <Sprout className={styles.storyIcon} size={20} strokeWidth={1.5} aria-hidden="true" />
                                 <div>
                                     <h4>Soil application</h4>
                                     <p>
@@ -220,7 +283,7 @@ export default function Biochar() {
                                 id="biochar-soil-step"
                                 className={styles.storyStep}
                             >
-                                <span>03</span>
+                                <LockKeyhole className={styles.storyIcon} size={20} strokeWidth={1.5} aria-hidden="true" />
                                 <div>
                                     <h4>Carbon locked</h4>
                                     <p>

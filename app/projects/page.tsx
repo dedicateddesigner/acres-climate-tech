@@ -224,6 +224,21 @@ export default function ProjectsPage() {
                     </div>
                 </section>
 
+                <section className={styles.sourcing} aria-labelledby="sourcing-title">
+                    <div className={styles.container}>
+                        <div className={styles.sourcingInner}>
+                            <div>
+                                <p className={styles.eyebrow}>MATERIALS &amp; ORIGINS</p>
+                                <h2 id="sourcing-title">Grounded in place.</h2>
+                            </div>
+                            <p>
+                                Biomass types, rock types, sourcing regions and partners
+                                will be shared here once ACRES confirms the details.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
                 <section className={styles.upcoming}>
                     <div className={styles.container}>
                         <div className={styles.upcomingInner}>

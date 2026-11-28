@@ -13,10 +13,14 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "ACRES Brand Foundation",
-  description: "A temporary preview of the ACRES brand foundation.",
-  icons:{
-    icon:"/assets/logo/png/favicon.png",
+  title: {
+    default: "ACRES | Carbon Removal for Indian Agriculture",
+    template: "%s | ACRES",
+  },
+  description:
+    "ACRES connects carbon removal pathways with Indian agriculture through Distributed Biochar and Enhanced Rock Weathering.",
+  icons: {
+    icon: "/assets/logo/png/favicon.png",
   },
 };
 

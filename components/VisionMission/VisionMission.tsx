@@ -20,10 +20,13 @@ export default function VisionMission() {
                     </h2>
                 </header>
 
+                <p className={styles.placeholderNotice}>
+                    Draft vision and mission statements — pending confirmation by ACRES.
+                </p>
+
                 <div className={styles.content}>
                     <article className={styles.vision}>
                         <div className={styles.sectionLabel}>
-                            <span>01</span>
                             <span className={styles.labelIcon} aria-hidden="true">
                                 <Compass size={19} strokeWidth={1.6} />
                             </span>
@@ -58,7 +61,6 @@ export default function VisionMission() {
                         </div>
 
                         <div className={styles.sectionLabel}>
-                            <span>02</span>
                             <span className={styles.labelIcon} aria-hidden="true">
                                 <Target size={19} strokeWidth={1.6} />
                             </span>

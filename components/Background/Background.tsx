@@ -11,7 +11,7 @@ export default function Background() {
       aria-labelledby="background-title"
     >
       {/* Layer 1: artwork establishes the section's natural height */}
-      <div className={styles.artworkStage} aria-hidden="true">
+      <div className={styles.artworkStage} aria-hidden="true" data-background-artwork>
         <picture>
           <source
             media="(min-width: 1440px)"

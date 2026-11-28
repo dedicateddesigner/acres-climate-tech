@@ -17,39 +17,59 @@ gsap.registerPlugin(ScrollTrigger);
 
 const steps = [
     {
-        number: "01",
         title: "Farmer Engagement",
         description:
             "Onboarding and educating farming communities in target regions.",
         Icon: Handshake,
+        image: "/assets/how-we-work/illustrations/farmer-engagement-engraving.webp",
+        imageWidth: 1200,
+        imageHeight: 776,
+        imageAlt:
+            "A farmer and field adviser reviewing a tablet together beside crops.",
     },
     {
-        number: "02",
         title: "Feedstock / Rock Sourcing",
         description:
             "Sourcing agricultural residue for biochar or silicate rock for Enhanced Rock Weathering.",
         Icon: Wheat,
+        image: "/assets/how-we-work/illustrations/feedstock-rock-engraving.webp",
+        imageWidth: 1200,
+        imageHeight: 607,
+        imageAlt:
+            "A bundle of crop stalks arranged beside silicate rocks.",
     },
     {
-        number: "03",
         title: "Production / Application",
         description:
             "Pyrolysis processing for biochar, or rock grinding and field application for ERW.",
         Icon: Factory,
+        image: "/assets/how-we-work/illustrations/pyrolysis-reactor-engraving.webp",
+        imageWidth: 1200,
+        imageHeight: 613,
+        imageAlt:
+            "A pyrolysis reactor with crop residue entering and biochar leaving the machine.",
     },
     {
-        number: "04",
         title: "Monitoring, Reporting & Verification",
         description:
             "Measuring and verifying carbon sequestration outcomes.",
         Icon: Microscope,
+        image: "/assets/how-we-work/illustrations/field-monitoring-engraving.webp",
+        imageWidth: 1200,
+        imageHeight: 808,
+        imageAlt:
+            "A field researcher taking a soil sample beside a measurement instrument and crops.",
     },
     {
-        number: "05",
         title: "Carbon Credit Issuance",
         description:
             "Verified credits generated and sold, with revenue shared back to farmers.",
         Icon: BadgeCheck,
+        image: "/assets/how-we-work/illustrations/carbon-credit-engraving.webp",
+        imageWidth: 1200,
+        imageHeight: 799,
+        imageAlt:
+            "An unmarked certificate and open ledger beside a crop field.",
     },
 ];
 
@@ -79,22 +99,6 @@ export default function HowWeWork() {
                     scrollTrigger: {
                         trigger: section,
                         start: "top 75%",
-                        once: true,
-                    },
-                }
-            );
-
-            gsap.fromTo(
-                "[data-reveal='landscape']",
-                { y: 45, autoAlpha: 0 },
-                {
-                    y: 0,
-                    autoAlpha: 1,
-                    duration: 1.1,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: "[data-reveal='landscape']",
-                        start: "top 85%",
                         once: true,
                     },
                 }
@@ -147,38 +151,28 @@ export default function HowWeWork() {
                     </p>
                 </header>
 
-                <div className={styles.timeline} aria-hidden="true">
-                    <div className={styles.timelineTrack} />
-
-                    {steps.map((step) => (
-                        <div className={styles.timelinePoint} key={step.number}>
-                            {step.number}
-                        </div>
-                    ))}
-                </div>
-
-                <div
-                    className={styles.landscape}
-                    data-reveal="landscape"
-                    aria-hidden="true"
-                >
-                    <Image
-                        src="/assets/how-we-work/landscape.png"
-                        alt=""
-                        fill
-                        priority={false}
-                        sizes="(max-width: 700px) 100vw, 94vw"
-                    />
-                </div>
+                <p className={styles.placeholderNotice}>
+                    Suggested methodology — the actual steps and terminology are pending confirmation by ACRES.
+                </p>
 
                 <div className={styles.steps} data-reveal="steps">
-                    {steps.map(({ number, title, description, Icon }) => (
+                    {steps.map(({ title, description, Icon, image, imageWidth, imageHeight, imageAlt }) => (
                         <article
                             className={styles.step}
-                            key={number}
+                            key={title}
                             data-reveal="step"
                         >
-                            <span className={styles.stepNumber}>{number}</span>
+                            <figure className={styles.artwork}>
+                                <span className={styles.artworkGrid} aria-hidden="true" />
+                                <span className={styles.artworkMarks} aria-hidden="true" />
+                                <Image
+                                    src={image}
+                                    alt={imageAlt}
+                                    width={imageWidth}
+                                    height={imageHeight}
+                                    sizes="(max-width: 700px) 100vw, (max-width: 1000px) 33vw, 20vw"
+                                />
+                            </figure>
 
                             <div className={styles.stepIcon} aria-hidden="true">
                                 <Icon size={27} strokeWidth={1.5} />

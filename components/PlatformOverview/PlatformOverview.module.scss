@@ -1,0 +1,271 @@
+@use "../../styles/mixins";
+
+.section {
+    padding-block: clamp(5rem, 9vw, 9rem);
+    background: #e9ebe3;
+    color: var(--color-brand-carbon-black);
+}
+
+.container {
+    @include mixins.content-container;
+}
+
+.header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.65fr);
+    align-items: end;
+    gap: clamp(2rem, 7vw, 7rem);
+    margin-bottom: clamp(3rem, 6vw, 6rem);
+}
+
+.eyebrow {
+    margin: 0 0 1rem;
+    color: var(--color-brand-living-green);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.header h2 {
+    max-width: 14ch;
+    margin: 0;
+    font-size: clamp(2.8rem, 6vw, 6rem);
+    font-weight: 500;
+    letter-spacing: -0.065em;
+    line-height: 0.98;
+}
+
+.intro {
+    max-width: 38rem;
+    margin: 0;
+    color: var(--color-brand-basalt-grey);
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    line-height: 1.75;
+}
+
+.capabilities {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 1px solid rgba(119, 122, 114, 0.45);
+    border-bottom: 1px solid rgba(119, 122, 114, 0.45);
+}
+
+.capability {
+    min-width: 0;
+    padding: 1.5rem clamp(1rem, 1.75vw, 1.75rem) 2rem;
+
+    &:first-child {
+        padding-left: 0;
+    }
+
+    &:last-child {
+        padding-right: 0;
+    }
+
+    & + & {
+        border-left: 1px solid rgba(119, 122, 114, 0.35);
+    }
+
+    h3 {
+        margin: 1.25rem 0 0.8rem;
+        font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+        font-weight: 500;
+        line-height: 1.2;
+    }
+
+    p {
+        margin: 0;
+        color: var(--color-brand-basalt-grey);
+        font-size: 0.88rem;
+        line-height: 1.65;
+    }
+}
+
+.capabilityIcon {
+    display: block;
+    color: var(--color-brand-living-green);
+}
+
+.ambition {
+    display: grid;
+    grid-template-columns: minmax(10rem, 0.35fr) 1.65fr;
+    gap: 2rem;
+    align-items: baseline;
+    padding-block: clamp(2rem, 4vw, 4rem);
+    border-bottom: 1px solid rgba(119, 122, 114, 0.45);
+}
+
+.ambition .eyebrow {
+    margin: 0;
+}
+
+.ambitionText {
+    max-width: 36ch;
+    margin: 0;
+    font-size: clamp(1.3rem, 2.6vw, 2.4rem);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+
+    strong {
+        color: var(--color-brand-living-green);
+        font-family: var(--font-sora);
+        font-weight: 500;
+    }
+}
+
+.recognitions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+    margin-top: clamp(3rem, 5vw, 5rem);
+    padding-top: clamp(2rem, 4vw, 4rem);
+    border-top: 1px solid rgba(119, 122, 114, 0.35);
+}
+
+.recognitionTitle {
+    margin: 0;
+    color: var(--color-brand-carbon-black);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+}
+
+.recognitionLogo {
+    position: relative;
+    display: block;
+    width: min(100%, 17rem);
+    height: 6rem;
+    flex: 0 1 17rem;
+    transition: opacity 180ms ease;
+
+    img {
+        object-fit: contain;
+    }
+
+    &:hover {
+        opacity: 0.78;
+    }
+}
+
+.recognitionLogoDark {
+    height: 5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.4rem;
+    background: #262427;
+}
+
+.recognitionList {
+    display: grid;
+    width: min(100%, 44rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        min-height: 8rem;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 1.25rem;
+        color: var(--color-brand-carbon-black);
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1.4;
+        text-align: center;
+    }
+
+    li + li {
+        border-left: 1px solid rgba(119, 122, 114, 0.45);
+    }
+
+    li:nth-child(3) {
+        grid-column: 1 / -1;
+        min-height: 3.5rem;
+        border: 0;
+        padding-top: 0.25rem;
+    }
+
+    li:nth-child(3) a,
+    li:nth-child(3) > span {
+        font-size: 1rem;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: var(--color-brand-living-green);
+    }
+
+    a:focus-visible {
+        outline: 2px solid var(--color-brand-living-green);
+        outline-offset: 4px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .capabilities {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .capability {
+        border-bottom: 1px solid rgba(119, 122, 114, 0.35);
+
+        &:nth-child(4) {
+            border-left: 0;
+            padding-left: 0;
+        }
+
+        &:nth-child(5) {
+            border-bottom: 0;
+        }
+    }
+}
+
+@media (max-width: 700px) {
+    .header,
+    .ambition {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .capabilities {
+        grid-template-columns: 1fr;
+    }
+
+    .capability,
+    .capability:first-child,
+    .capability:last-child,
+    .capability:nth-child(4) {
+        padding: 1.25rem 0;
+        border-left: 0;
+        border-bottom: 1px solid rgba(119, 122, 114, 0.35);
+    }
+
+    .capability:last-child {
+        border-bottom: 0;
+    }
+
+    .capability h3 {
+        margin-top: 1rem;
+    }
+
+    .recognitionList {
+        grid-template-columns: 1fr;
+
+        li {
+            min-height: 3.5rem;
+            padding-inline: 0.5rem;
+        }
+
+        li + li {
+            border-top: 1px solid rgba(119, 122, 114, 0.35);
+            border-left: 0;
+        }
+    }
+}

@@ -93,8 +93,7 @@
     }
 }
 
-/* Social icons */
-
+/* Social icons are visible placeholders until profile links are confirmed. */
 .socials {
     display: flex;
     align-items: center;
@@ -110,7 +109,6 @@
     border-radius: 50%;
     background: #222629;
     color: #fff;
-    cursor: default;
 
     svg {
         width: 17px;

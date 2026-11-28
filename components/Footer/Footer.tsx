@@ -7,6 +7,7 @@ const navigation = [
     { label: "Home", href: "/" },
     { label: "What We Do", href: "/#what-we-do" },
     { label: "Our Approach", href: "/#how-we-work" },
+    { label: "ACRES Tech", href: "/#acres-tech" },
     { label: "Projects", href: "/projects" },
 ];
 
@@ -31,12 +32,7 @@ function SocialIcon({ type }: { type: "linkedin" | "x" | "instagram" }) {
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="5" />
             <circle cx="12" cy="12" r="4" />
-            <circle
-                cx="17.5"
-                cy="6.8"
-                r="1"
-                className={styles.filledDot}
-            />
+            <circle cx="17.5" cy="6.8" r="1" className={styles.filledDot} />
         </svg>
     );
 }
@@ -111,35 +107,18 @@ export default function Footer() {
                         <span>info@acresclimate.tech</span>
                     </a>
 
-                    {/* Social brand icons */}
-                    <div
-                        className={styles.socials}
-                        aria-label="ACRES social profiles"
-                    >
-                        <span
-                            className={styles.socialIcon}
-                            role="img"
-                            aria-label="LinkedIn"
-                        >
+                    <div className={styles.socials} aria-label="Social media links coming soon">
+                        <span className={styles.socialIcon} role="img" aria-label="LinkedIn link coming soon">
                             <SocialIcon type="linkedin" />
                         </span>
-
-                        <span
-                            className={styles.socialIcon}
-                            role="img"
-                            aria-label="X"
-                        >
+                        <span className={styles.socialIcon} role="img" aria-label="X link coming soon">
                             <SocialIcon type="x" />
                         </span>
-
-                        <span
-                            className={styles.socialIcon}
-                            role="img"
-                            aria-label="Instagram"
-                        >
+                        <span className={styles.socialIcon} role="img" aria-label="Instagram link coming soon">
                             <SocialIcon type="instagram" />
                         </span>
                     </div>
+
                 </div>
             </div>
 

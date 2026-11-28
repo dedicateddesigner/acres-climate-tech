@@ -15,7 +15,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(22rem, 0.95fr);
     align-items: center;
-    gap: clamp(3rem, 8vw, 9rem);
+    gap: clamp(3rem, 7vw, 7rem);
     padding-block: clamp(3rem, 6vw, 5rem) clamp(4rem, 7vw, 6rem);
 }
 
@@ -25,18 +25,13 @@
     max-width: 43rem;
 }
 
-.eyebrow,
-.visualLabel {
-    margin: 0;
+.eyebrow {
+    margin: 0 0 var(--space-6);
     color: var(--color-brand-living-green);
     font-size: var(--font-size-small);
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-}
-
-.eyebrow {
-    margin-bottom: var(--space-6);
 }
 
 .content h1 {
@@ -107,208 +102,231 @@
     outline-offset: 4px;
 }
 
-/* Geological artwork */
-
-.visual {
-    min-width: 0;
-}
-
+/* The diagram makes the two carbon removal routes and their field outcome explicit. */
 .visualFrame {
-    position: relative;
-    isolation: isolate;
     width: min(100%, 34rem);
-    aspect-ratio: 1 / 1.08;
+    min-height: 33rem;
     margin-inline: auto;
-    overflow: hidden;
-    border-bottom: 1px solid color-mix(in srgb,
-            var(--color-brand-basalt-grey) 45%,
-            transparent);
-    border-left: 1px solid color-mix(in srgb,
-            var(--color-brand-basalt-grey) 45%,
-            transparent);
+    padding: clamp(1.25rem, 2.2vw, 1.75rem);
+    border: 1px solid color-mix(in srgb, var(--color-brand-basalt-grey) 42%, transparent);
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(102, 124, 76, 0.09), transparent 52%),
+        rgba(255, 255, 255, 0.24);
 }
 
-.visualFrame::before,
-.visualFrame::after {
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-    content: "";
-}
-
-.visualFrame::before {
-    inset: 12% 10% 12% 12%;
-    border: 1px solid color-mix(in srgb,
-            var(--color-brand-soil-brown) 50%,
-            transparent);
-    border-radius: 50%;
-    transform: rotate(-12deg) scaleY(0.82);
-}
-
-.visualFrame::after {
-    top: 9%;
-    bottom: 9%;
-    left: 50%;
-    width: 1px;
-    background: color-mix(in srgb,
-            var(--color-brand-basalt-grey) 35%,
-            transparent);
-}
-
-.spiralSvg,
-.layersSvg,
-.particlesSvg {
-    position: absolute;
-    display: block;
-    height: auto;
-    overflow: visible;
-    pointer-events: none;
-}
-
-.spiralSvg {
-    top: 12%;
-    left: 9%;
-    width: 64%;
-}
-
-.layersSvg {
-    top: 30%;
-    right: 5%;
-    width: 55%;
-}
-
-.particlesSvg {
-    top: 56%;
-    left: 56%;
-    width: 25%;
-}
-
-.spiralPath {
-    fill: none;
-    stroke: var(--color-brand-soil-brown);
-    stroke-width: 1.35;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    opacity: 0.88;
-}
-
-.layerPath {
-    fill: none;
-    stroke: var(--color-brand-basalt-grey);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    opacity: 0.68;
-}
-
-.particle {
-    fill: var(--color-brand-carbon-black);
-    opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center;
-}
-
-.axis {
-    position: absolute;
-    right: 16%;
-    bottom: 9%;
-    left: 12%;
-    height: 1px;
-    background: var(--color-brand-soil-brown);
-    opacity: 0.7;
-}
-
-.visualLabel {
-    position: absolute;
-    bottom: 1.25rem;
-    left: 1.25rem;
+.visualHeader {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(119, 122, 114, 0.35);
     color: var(--color-brand-basalt-grey);
-    font-size: 0.6875rem;
+    font-size: 0.6rem;
     font-weight: 500;
+    letter-spacing: 0.1em;
 }
 
-/* Artwork drawing animation */
-
-@keyframes drawGeologicalPath {
-    to {
-        stroke-dashoffset: 0;
-    }
+.pathways {
+    display: grid;
+    gap: 0.75rem;
+    padding-top: 1rem;
 }
 
-@keyframes revealParticle {
-    from {
-        opacity: 0;
-        transform: scale(0.25);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
+.pathway {
+    min-width: 0;
+    padding: 0.9rem;
+    border: 1px solid rgba(119, 122, 114, 0.25);
+    background: rgba(244, 245, 240, 0.72);
 }
 
-@keyframes revealArtwork {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.pathwayHeading {
+    margin-bottom: 0.7rem;
+    color: var(--color-brand-carbon-black);
+    font-size: 0.75rem;
+    font-weight: 600;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .content>* {
-        animation: revealArtwork 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.biochar .pathwayHeading {
+    color: var(--color-brand-soil-brown);
+}
+
+.weathering .pathwayHeading {
+    color: var(--color-brand-basalt-grey);
+}
+
+.processFlow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.processNode {
+    display: flex;
+    min-width: 0;
+    min-height: 4.25rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.25rem;
+    color: var(--color-brand-carbon-black);
+    text-align: center;
+
+    svg {
+        color: var(--color-brand-basalt-grey);
     }
 
-    .content>*:nth-child(1) {
-        animation-delay: 100ms;
-    }
-
-    .content>*:nth-child(2) {
-        animation-delay: 220ms;
-    }
-
-    .content>*:nth-child(3) {
-        animation-delay: 360ms;
-    }
-
-    .content>*:nth-child(4) {
-        animation-delay: 500ms;
-    }
-
-    .visualFrame {
-        animation: revealArtwork 1000ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
-    }
-
-    .spiralPath {
-        stroke-dasharray: 1100;
-        stroke-dashoffset: 1100;
-        animation: drawGeologicalPath 2.8s cubic-bezier(0.65, 0, 0.35, 1) 0.3s forwards;
-    }
-
-    .layerPath {
-        stroke-dasharray: 220;
-        stroke-dashoffset: 220;
-        animation: drawGeologicalPath 1.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-        animation-delay: calc(0.9s + var(--layer-index) * 0.22s);
-    }
-
-    .particle {
-        animation: revealParticle 450ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-        animation-delay: calc(2.7s + var(--particle-index) * 0.065s);
-    }
-
-    .visualLabel {
-        opacity: 0;
-        animation: revealArtwork 700ms ease 3.8s forwards;
+    span {
+        max-width: 9ch;
+        font-size: 0.63rem;
+        line-height: 1.25;
     }
 }
 
-/* Tablet */
+.biochar .processNode svg {
+    color: var(--color-brand-soil-brown);
+}
+
+.weathering .processNode svg {
+    color: var(--color-brand-basalt-grey);
+}
+
+.processOutcome {
+    font-weight: 600;
+}
+
+.flowArrow {
+    color: var(--color-brand-living-green);
+}
+
+.convergence {
+    display: flex;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: var(--color-brand-living-green);
+
+    span {
+        width: min(23%, 5rem);
+        height: 1px;
+        background: color-mix(in srgb, var(--color-brand-living-green) 55%, transparent);
+    }
+}
+
+.fieldSystem {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-top: 2px solid var(--color-brand-living-green);
+    background: rgba(102, 124, 76, 0.08);
+}
+
+.fieldIllustration {
+    position: relative;
+    display: grid;
+    min-height: 6.5rem;
+    place-items: center;
+    overflow: hidden;
+    color: var(--color-brand-living-green);
+
+    &::before {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 36%;
+        border-top: 1px solid rgba(118, 85, 61, 0.48);
+        background: linear-gradient(180deg, rgba(118, 85, 61, 0.08), rgba(118, 85, 61, 0.2));
+        content: "";
+    }
+
+    > svg {
+        position: relative;
+        z-index: 1;
+        margin-top: -1rem;
+    }
+}
+
+.soilLine {
+    position: absolute;
+    right: 9%;
+    bottom: 17%;
+    left: 9%;
+    height: 1px;
+    background: rgba(118, 85, 61, 0.5);
+}
+
+.rootLine {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    width: 2rem;
+    height: 2rem;
+    border-right: 1px solid rgba(118, 85, 61, 0.62);
+    border-bottom: 1px solid rgba(118, 85, 61, 0.62);
+    border-left: 1px solid rgba(118, 85, 61, 0.62);
+    transform: translateX(-50%);
+}
+
+.carbonParticle {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    width: 1.2rem;
+    height: 1.2rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-brand-carbon-black);
+    color: var(--color-brand-fossil-light);
+    font-size: 0.55rem;
+    font-weight: 600;
+}
+
+.carbonOne { top: 30%; left: 22%; }
+.carbonTwo { right: 18%; bottom: 23%; }
+.carbonThree { right: 27%; top: 23%; }
+
+.fieldCopy {
+    h2 {
+        margin: 0.4rem 0 0.8rem;
+        font-size: clamp(1rem, 1.55vw, 1.25rem);
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        line-height: 1.2;
+    }
+}
+
+.fieldLabel {
+    color: var(--color-brand-living-green);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.outcomes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+
+    span {
+        padding: 0.3rem 0.45rem;
+        border: 1px solid rgba(102, 124, 76, 0.3);
+        color: var(--color-brand-carbon-black);
+        font-size: 0.58rem;
+        line-height: 1.2;
+    }
+}
+
+.visualCaption {
+    margin: 0.9rem 0 0;
+    color: var(--color-brand-basalt-grey);
+    font-size: 0.62rem;
+    letter-spacing: 0.035em;
+}
 
 @media (max-width: 900px) {
     .inner {
@@ -319,9 +337,11 @@
     .content h1 {
         font-size: clamp(2.5rem, 5vw, 3.5rem);
     }
-}
 
-/* Mobile */
+    .visualFrame {
+        width: min(100%, 30rem);
+    }
+}
 
 @media (max-width: 800px) {
     .hero {
@@ -335,60 +355,6 @@
     }
 
     .content h1 {
-        max-width: 12ch;
-        font-size: clamp(2.65rem, 12vw, 4rem);
-    }
-
-    .supportingCopy {
-        margin-top: var(--space-6);
-    }
-
-    .actions {
-        margin-top: var(--space-8);
-    }
-
-    .visualFrame {
-        width: min(100%, 28rem);
-    }
-}
-
-@media (max-width: 700px) {
-    .visualFrame {
-        width: min(100%, 19rem);
-    }
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .content>*,
-    .visualFrame,
-    .spiralPath,
-    .layerPath,
-    .particle,
-    .visualLabel,
-    .primaryAction,
-    .secondaryAction {
-        animation: none !important;
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-
-    .spiralPath,
-    .layerPath {
-        stroke-dasharray: none;
-        stroke-dashoffset: 0;
-    }
-
-    .particle {
-        opacity: 1;
-    }
-}
-
-@media (max-width: 800px) {
-    .content h1 {
         max-width: 14ch;
         font-size: clamp(2.25rem, 9vw, 3.25rem);
         line-height: 1.12;
@@ -398,5 +364,70 @@
         margin-top: var(--space-6);
         font-size: 1rem;
         line-height: 1.55;
+    }
+
+    .actions {
+        margin-top: var(--space-8);
+    }
+}
+
+@media (max-width: 700px) {
+    .visualFrame {
+        width: min(100%, 26rem);
+        min-height: 0;
+        padding: 1rem;
+    }
+
+    .visualHeader {
+        font-size: 0.5rem;
+    }
+
+    .pathway {
+        padding: 0.7rem 0.45rem;
+    }
+
+    .processFlow {
+        gap: 0.15rem;
+    }
+
+    .processNode {
+        min-height: 3.8rem;
+
+        span {
+            font-size: 0.56rem;
+        }
+    }
+
+    .flowArrow {
+        width: 12px;
+    }
+
+    .fieldSystem {
+        grid-template-columns: 0.7fr 1.3fr;
+        gap: 0.5rem;
+        padding: 0.65rem;
+    }
+
+    .fieldIllustration {
+        min-height: 5rem;
+
+        > svg {
+            width: 36px;
+        }
+    }
+
+    .fieldCopy h2 {
+        font-size: 0.95rem;
+    }
+
+    .outcomes span {
+        font-size: 0.52rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .primaryAction,
+    .secondaryAction {
+        transition: none;
     }
 }
